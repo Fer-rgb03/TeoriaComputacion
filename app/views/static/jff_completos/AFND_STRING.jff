@@ -1,57 +1,58 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- AFND-ε basado en Thompson con adaptación de compatibilidad JFLAP 7.1 (no Thompson estricto) para STRING | ER="([CHAR_BASE]|\\[CHAR_ESC])*" | |Q'|=11, |δ'|=115 (112 Thompson + 3 aristas ε-equivalentes δ'(q4, '[') = {q7, q4, q5, q3} en ε-clausura(q7), literal '[' como '[[-[]'), Σ=Σ_STRING (32..126, 95 símb.) (ε ∉ Σ) -->
 <structure>
   <type>fa</type>
   <automaton>
     <state id="0" name="q0">
-      <x>110.0</x>
-      <y>100.0</y>
+      <x>100.0</x>
+      <y>225.0</y>
       <initial/>
     </state>
     <state id="1" name="q1">
-      <x>255.0</x>
-      <y>100.0</y>
+      <x>250.0</x>
+      <y>225.0</y>
     </state>
     <state id="2" name="q2">
       <x>400.0</x>
-      <y>100.0</y>
+      <y>167.5</y>
     </state>
     <state id="3" name="q3">
-      <x>545.0</x>
-      <y>100.0</y>
+      <x>400.0</x>
+      <y>282.5</y>
     </state>
     <state id="4" name="q4">
-      <x>110.0</x>
-      <y>220.0</y>
+      <x>550.0</x>
+      <y>110.0</y>
     </state>
     <state id="5" name="q5">
-      <x>255.0</x>
-      <y>220.0</y>
+      <x>550.0</x>
+      <y>225.0</y>
     </state>
     <state id="6" name="q6">
-      <x>400.0</x>
-      <y>220.0</y>
+      <x>550.0</x>
+      <y>340.0</y>
       <final/>
     </state>
     <state id="7" name="q7">
-      <x>545.0</x>
-      <y>220.0</y>
+      <x>700.0</x>
+      <y>167.5</y>
     </state>
     <state id="8" name="q8">
-      <x>110.0</x>
-      <y>340.0</y>
+      <x>700.0</x>
+      <y>282.5</y>
     </state>
     <state id="9" name="q9">
-      <x>255.0</x>
-      <y>340.0</y>
+      <x>850.0</x>
+      <y>167.5</y>
     </state>
     <state id="10" name="q10">
-      <x>400.0</x>
-      <y>340.0</y>
+      <x>850.0</x>
+      <y>282.5</y>
     </state>
     <transition>
       <from>0</from>
       <to>1</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>4</from>
@@ -86,7 +87,7 @@
     <transition>
       <from>4</from>
       <to>7</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>4</from>
@@ -346,7 +347,22 @@
     <transition>
       <from>4</from>
       <to>7</to>
-      <read>[</read>
+      <read>[[-[]</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>4</to>
+      <read>[[-[]</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>5</to>
+      <read>[[-[]</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>3</to>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>4</from>
@@ -526,7 +542,7 @@
     <transition>
       <from>8</from>
       <to>10</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>8</from>
@@ -606,7 +622,7 @@
     <transition>
       <from>3</from>
       <to>6</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
   </automaton>
 </structure>

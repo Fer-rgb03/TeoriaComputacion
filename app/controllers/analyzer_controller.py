@@ -1,3 +1,4 @@
+import io
 import os
 import re
 import uuid
@@ -7,6 +8,11 @@ from app.services.analyzer_service import (
     analyze_logs_input,
     verify_persisted_session_records,
     DEFAULT_SAMPLE_LOGS
+)
+from app.services.jflap_official_exporter import (
+    TOKENS_ORDER,
+    export_official_jflap_xml,
+    build_lightweight_jff_zip_bytes,
 )
 
 MAX_FILE_SIZE_BYTES = Config.MAX_CONTENT_LENGTH
@@ -139,3 +145,39 @@ def verificar_integridad_sesion_controller():
         return jsonify({"error": "Sin sesión de análisis activa."}), 403
     resultado = verify_persisted_session_records(run_id)
     return jsonify(resultado), 200
+
+
+def descargar_jff_ligero_controller(kind, tok_type):
+    """Sirve en memoria la alternativa ligera (sin qT) o AFND con layout limpio, siempre con '[[-[]' para '['."""
+    kind_norm = (kind or '').strip().upper()
+    tok_norm = (tok_type or '').strip().upper()
+    if kind_norm not in ('AFD', 'AFND') or tok_norm not in TOKENS_ORDER:
+        abort(404, description="Autómata solicitado no existe en el catálogo formal.")
+
+    is_afnd = (kind_norm == 'AFND')
+    xml_str = export_official_jflap_xml(tok_norm, is_afnd=is_afnd)
+    fname = f"{kind_norm}_{tok_norm}{'_ligero' if not is_afnd else ''}.jff"
+
+    resp = send_file(
+        io.BytesIO(xml_str.encode('utf-8')),
+        mimetype='application/xml; charset=utf-8',
+        as_attachment=True,
+        download_name=fname,
+    )
+    resp.headers['Cache-Control'] = 'no-store'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    return resp
+
+
+def descargar_jff_ligero_zip_controller():
+    """Sirve en memoria el paquete ZIP alternativo ligero (sin qT) con pruebas Multiple Run."""
+    zip_bytes = build_lightweight_jff_zip_bytes()
+    resp = send_file(
+        io.BytesIO(zip_bytes),
+        mimetype='application/zip',
+        as_attachment=True,
+        download_name='SOC_JFF_LIGEROS_JFLAP71.zip',
+    )
+    resp.headers['Cache-Control'] = 'no-store'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    return resp

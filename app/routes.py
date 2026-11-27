@@ -4,7 +4,9 @@ from app.controllers.analyzer_controller import (
     index_controller,
     descargar_errores_json_controller,
     descargar_reporte_txt_controller,
-    verificar_integridad_sesion_controller
+    verificar_integridad_sesion_controller,
+    descargar_jff_ligero_controller,
+    descargar_jff_ligero_zip_controller
 )
 from app.services.analyzer_service import analyze_logs_input
 
@@ -29,6 +31,16 @@ def descargar_reporte_txt():
 @main_bp.route('/verificar-integridad', methods=['GET'])
 def verificar_integridad():
     return verificar_integridad_sesion_controller()
+
+
+@main_bp.route('/descargar/jff-ligero/paquete-zip', methods=['GET'])
+def descargar_jff_ligero_zip():
+    return descargar_jff_ligero_zip_controller()
+
+
+@main_bp.route('/descargar/jff-ligero/<kind>/<tok_type>', methods=['GET'])
+def descargar_jff_ligero(kind, tok_type):
+    return descargar_jff_ligero_controller(kind, tok_type)
 
 
 @main_bp.app_errorhandler(RequestEntityTooLarge)

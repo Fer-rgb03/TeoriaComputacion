@@ -18,6 +18,11 @@ from app.services.jflap_service import (
     SIGMA_ASCII
 )
 from app.services.tree_service import build_token_real_trees, render_real_tree_svg, tree_to_parentheses
+from app.services.grammar_derivation_service import (
+    get_formal_grammar_spec,
+    build_leftmost_derivation_from_parse_tree,
+    build_unavailable_derivation,
+)
 
 grammar = GrammarSingleton()
 
@@ -256,14 +261,14 @@ ACADEMIC_LEXICAL_TABLE_SPECS = [
         'agrupador': 'Marca de Tiempo ISO-8601',
         'regex_notation': r'[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]',
         'formal_engine_regex': '[0..9][0..9][0..9][0..9]-(0[1..9]|1[0..2])-(0[1..9]|[1..2][0..9]|3[0..1])T([0..1][0..9]|2[0..3]):[0..5][0..9]:[0..5][0..9]',
-        'language_notation': (
-            'L(TIMESTAMP) = Lenguaje regular del formato léxico ISO-8601 acotado por posición '
-            '(la existencia real de la fecha en el calendario gregoriano y años bisiestos se '
-            'verifica en la Validación Semántica).'
-        ),
         'set_notation': (
-            '{ y1y2y3y4-m1m2-d1d2Th1h2:n1n2:s1s2 ∈ Σ_ASCII^19 | '
-            'yi ∈ {0..9}, m1m2 ∈ {01..12}, d1d2 ∈ {01..31}, h1h2 ∈ {00..23}, n1n2, s1s2 ∈ {00..59} }'
+            'D = {0..9}; D₁ = {1..9}; H₀ = {0,1}; D₂ = {1,2}; M₂ = {0,1,2}; '
+            'H₃ = {0..3}; S₅ = {0..5}; Sep = {"-", "T", ":"}'
+        ),
+        'language_notation': (
+            'L(TIMESTAMP) = D⁴ · {"-"} · ({"0"}·D₁ ∪ {"1"}·M₂) · {"-"} · '
+            '({"0"}·D₁ ∪ D₂·D ∪ {"3"}·H₀) · {"T"} · (H₀·D ∪ {"2"}·H₃) · '
+            '{":"} · S₅·D · {":"} · S₅·D'
         ),
     },
     {
@@ -271,94 +276,76 @@ ACADEMIC_LEXICAL_TABLE_SPECS = [
         'agrupador': 'Dirección de Red IPv4',
         'regex_notation': r'[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}',
         'formal_engine_regex': '[0..9]([0..9]([0..9])?)?\\.[0..9]([0..9]([0..9])?)?\\.[0..9]([0..9]([0..9])?)?\\.[0..9]([0..9]([0..9])?)?',
-        'language_notation': (
-            'L(IP) = Lenguaje regular de cuatro bloques de 1 a 3 dígitos decimales separados por punto '
-            '(el rango aritmético 0 ≤ octeto ≤ 255 y el rechazo de ceros iniciales como 001 se '
-            'verifican en la Validación Semántica).'
-        ),
-        'set_notation': (
-            '{ x1.x2.x3.x4 ∈ (D ∪ {.})* | D = {0..9} ∧ ∀i ∈ {1,2,3,4}, xi ∈ D^k con 1 ≤ k ≤ 3 }'
-        ),
+        'set_notation': 'D = {0,1,2,3,4,5,6,7,8,9}; P = {"."}; B = D ∪ D² ∪ D³',
+        'language_notation': 'L(IP) = B · P · B · P · B · P · B',
     },
     {
         'token': 'SEVERITY',
         'agrupador': 'Nivel de Severidad SOC',
         'regex_notation': r'INFO|WARNING|ERROR|CRITICAL',
         'formal_engine_regex': 'INFO|WARNING|ERROR|CRITICAL',
-        'language_notation': 'L(SEVERITY) = Lenguaje regular finito de niveles de criticidad admitidos por el SOC.',
-        'set_notation': '{ w ∈ Σ_L* | w ∈ {"INFO", "WARNING", "ERROR", "CRITICAL"} }',
+        'set_notation': 'Σ_SEV = {A, C, E, F, G, I, L, N, O, R, T, W}',
+        'language_notation': 'L(SEVERITY) = {"INFO"} ∪ {"WARNING"} ∪ {"ERROR"} ∪ {"CRITICAL"}',
     },
     {
         'token': 'EVENT_TYPE',
         'agrupador': 'Identificador de Tipo de Evento',
         'regex_notation': r'[A-Z][A-Z]*(_[A-Z][A-Z]*)*',
         'formal_engine_regex': '[A..Z][A..Z]*(_[A..Z][A..Z]*)*',
-        'language_notation': (
-            'L(EVENT_TYPE) = Identificadores alfabéticos en mayúsculas separados por guion bajo simple '
-            '(la pertenencia al catálogo normativo SBS N.° 504-2021 se verifica en la Validación Semántica).'
-        ),
-        'set_notation': (
-            '{ u1_u2_..._uk ∈ (Σ_L ∪ {_})+ | k ≥ 1 ∧ ∀i ∈ {1..k}, ui ∈ Σ_L+ con Σ_L = {A, B, ..., Z} }'
-        ),
+        'set_notation': 'Σ_AZ = {A, B, ..., Z}; U = {"_"}',
+        'language_notation': 'L(EVENT_TYPE) = Σ_AZ⁺ · (U · Σ_AZ⁺)*',
     },
     {
         'token': 'STRING',
         'agrupador': 'Literal de Cadena JSON',
-        'regex_notation':grammar.TOKEN_METADATA['STRING']['regex'],
+        'regex_notation': grammar.TOKEN_METADATA['STRING']['regex'],
         'formal_engine_regex': TOKEN_FORMAL_REGEX_AST_SPECS.get('STRING', ''),
-        'language_notation': (
-            'L(STRING) = Cadenas de caracteres ASCII imprimibles delimitadas por comillas dobles '
-            'con soporte de secuencias de escape JSON.'
-        ),
         'set_notation': (
-            '{ "w" | w ∈ (Σ_base ∪ { \\c | c ∈ {", \\, /, b, f, n, r, t} })*, '
-            'donde Σ_base = Σ_ASCII(32..126) \\ {", \\} }'
+            'Σ_base = Σ_ASCII(32..126) \\ {\'"\', \'\\\\\'}; '
+            'E = {\'"\', \'\\\\\', \'/\', \'b\', \'f\', \'n\', \'r\', \'t\'}; '
+            'Q = {\'"\'}; B_esc = {\'\\\\\'}'
         ),
+        'language_notation': 'L(STRING) = Q · (Σ_base ∪ B_esc · E)* · Q',
     },
     {
         'token': 'NUMBER',
         'agrupador': 'Constante Entera No Negativa',
         'regex_notation': r'0|[1-9][0-9]*',
         'formal_engine_regex': '0|[1..9][0..9]*',
-        'language_notation': (
-            'L(NUMBER) = Números enteros no negativos en base 10 sin ceros iniciales superfluos '
-            '(rechaza léxicamente cadenas como 007).'
-        ),
-        'set_notation': (
-            '{ "0" } ∪ { d1d2...dk ∈ D+ | k ≥ 1 ∧ d1 ∈ {1..9} ∧ ∀j ∈ {2..k}, dj ∈ {0..9} }'
-        ),
+        'set_notation': 'D = {0,1,2,3,4,5,6,7,8,9}; D₁ = {1,2,3,4,5,6,7,8,9}',
+        'language_notation': 'L(NUMBER) = {"0"} ∪ (D₁ · D*)',
     },
     {
         'token': 'LBRACE',
         'agrupador': 'Delimitador Apertura JSON',
         'regex_notation': r'\{',
         'formal_engine_regex': '{',
-        'language_notation': 'L(LBRACE) = Lenguaje unitario del símbolo de apertura de objeto JSON (PUSH en PDA sintáctico).',
-        'set_notation': '{ w ∈ Σ_ASCII* | w = "{" }',
+        'set_notation': 'Σ_LBRACE = {"{"}',
+        'language_notation': 'L(LBRACE) = {"{"}',
     },
     {
         'token': 'RBRACE',
         'agrupador': 'Delimitador Cierre JSON',
         'regex_notation': r'\}',
         'formal_engine_regex': '}',
-        'language_notation': 'L(RBRACE) = Lenguaje unitario del símbolo de cierre de objeto JSON (POP en PDA sintáctico).',
-        'set_notation': '{ w ∈ Σ_ASCII* | w = "}" }',
+        'set_notation': 'Σ_RBRACE = {"}"}',
+        'language_notation': 'L(RBRACE) = {"}"}',
     },
     {
         'token': 'COLON',
         'agrupador': 'Separador Clave-Valor JSON',
         'regex_notation': r':',
         'formal_engine_regex': ':',
-        'language_notation': 'L(COLON) = Lenguaje unitario del separador entre clave y valor en un miembro JSON.',
-        'set_notation': '{ w ∈ Σ_ASCII* | w = ":" }',
+        'set_notation': 'Σ_COLON = {":"}',
+        'language_notation': 'L(COLON) = {":"}',
     },
     {
         'token': 'COMMA',
         'agrupador': 'Separador de Campos JSON',
         'regex_notation': r',',
         'formal_engine_regex': ',',
-        'language_notation': 'L(COMMA) = Lenguaje unitario del separador entre pares clave-valor consecutivos.',
-        'set_notation': '{ w ∈ Σ_ASCII* | w = "," }',
+        'set_notation': 'Σ_COMMA = {","}',
+        'language_notation': 'L(COMMA) = {","}',
     },
 ]
 
@@ -433,6 +420,10 @@ def analyze_single_log(log_line, line_number=1):
             'tokens': [],
             'valid_token_count': 0,
             'pda_trace': [],
+            'leftmost_derivation': build_unavailable_derivation(
+                'lexical',
+                f"Longitud recibida ({len(log_line)} caracteres) excede el límite máximo por línea ({MAX_LINE_LENGTH})."
+            ),
             'general_syn_svg': '',
             'general_sem_svg': '',
             'general_paren': '',
@@ -653,6 +644,7 @@ def analyze_single_log(log_line, line_number=1):
             'tokens': tokens,
             'valid_token_count': 0,
             'pda_trace': ['❌ Fase Léxica rechazada: el Autómata de Pila no inicia porque existen tokens rechazados en qT.'],
+            'leftmost_derivation': build_unavailable_derivation('lexical', lexical_errors[0]),
             'general_syn_svg': '',
             'general_sem_svg': '',
             'general_paren': '',
@@ -830,6 +822,14 @@ def analyze_single_log(log_line, line_number=1):
             ]
         }
 
+        leftmost_derivation = build_leftmost_derivation_from_parse_tree(
+            general_syn_dict,
+            tokens,
+            semantic_valid=sem_valid,
+            security_valid=sec_valid,
+            log_status=final_status,
+        )
+
         return _attach_global_log_verdict({
             'line_number': line_number,
             'raw': log_line,
@@ -843,6 +843,7 @@ def analyze_single_log(log_line, line_number=1):
             'tokens': tokens,
             'valid_token_count': len(tokens) if overall_valid else 0,
             'pda_trace': pda_trace,
+            'leftmost_derivation': leftmost_derivation,
             'general_syn_svg': render_real_tree_svg(general_syn_dict, "syntactic"),
             'general_sem_svg': render_real_tree_svg(general_sem_dict, "semantic"),
             'general_paren': tree_to_parentheses(general_syn_dict),
@@ -865,6 +866,7 @@ def analyze_single_log(log_line, line_number=1):
             'tokens': tokens,
             'valid_token_count': 0,
             'pda_trace': pda_trace,
+            'leftmost_derivation': build_unavailable_derivation('syntactic', str(e)),
             'general_syn_svg': '',
             'general_sem_svg': '',
             'general_paren': '',
@@ -1062,7 +1064,8 @@ def analyze_logs_input(raw_input, run_id=None, persist_reports=False, is_demo=Fa
             'is_demo': False,
             'dynamic_lexemes_by_type': {tok_t: [] for tok_t in MASTER_AUTOMATA_CATALOG},
             'all_dynamic_tokens': [],
-            'academic_lexical_table':build_academic_lexical_table([])
+            'academic_lexical_table':build_academic_lexical_table([]),
+            'formal_grammar': get_formal_grammar_spec(),
         }
 
     all_lines = [line.strip() for line in raw_input.splitlines() if line.strip()]
@@ -1130,5 +1133,6 @@ def analyze_logs_input(raw_input, run_id=None, persist_reports=False, is_demo=Fa
         'audit_summary': audit_summary,
         'dynamic_lexemes_by_type': dynamic_lexemes_by_type,
         'all_dynamic_tokens': all_dynamic_tokens,
-        'academic_lexical_table':build_academic_lexical_table(results)
+        'academic_lexical_table':build_academic_lexical_table(results),
+        'formal_grammar': get_formal_grammar_spec(),
     }

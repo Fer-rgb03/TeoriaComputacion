@@ -324,17 +324,17 @@
                     {% endif %}
                 </div>
                 <div class="overflow-x-auto rounded-lg border border-slate-700">
-                    <table id="tabla-academica-lexica" class="w-full min-w-[900px] border-collapse text-xs text-left">
+                    <table id="tabla-academica-lexica" class="w-full min-w-[1150px] border-collapse text-xs text-left">
                         <thead>
                             <tr class="bg-slate-800 text-white border-b border-slate-600">
-                                <th rowspan="2" class="p-3 border-r border-slate-700">Token (agrupador)</th>
-                                <th rowspan="2" class="p-3 border-r border-slate-700">Lexemas de los logs</th>
-                                <th rowspan="2" class="p-3 border-r border-slate-700">Notación Regex</th>
-                                <th colspan="2" class="p-3 text-center">Expresiones regulares — Notación por conjuntos</th>
+                                <th rowspan="2" class="p-3 border-r border-slate-700 w-[13%]">Token (agrupador)</th>
+                                <th rowspan="2" class="p-3 border-r border-slate-700 w-[18%]">Lexemas de los logs</th>
+                                <th colspan="3" class="p-2.5 text-center">Expresiones regulares (Formato Diapositiva 9)</th>
                             </tr>
-                            <tr class="bg-slate-800 text-slate-200">
-                                <th class="p-2 border-r border-slate-700">Lenguaje</th>
-                                <th class="p-2">Notación por conjuntos</th>
+                            <tr class="bg-slate-800 text-slate-200 border-b border-slate-700">
+                                <th class="p-2.5 border-r border-slate-700 w-[21%]">Notación Regex</th>
+                                <th class="p-2.5 border-r border-slate-700 w-[23%]">Notación por conjuntos</th>
+                                <th class="p-2.5 w-[25%]">Lenguaje</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-800">
@@ -356,14 +356,22 @@
                                         <span class="text-slate-500 italic">Sin ocurrencias en este lote</span>
                                     {% endif %}
                                 </td>
-                                <td class="align-top p-3 border-r border-slate-800 font-mono text-sky-300 break-all"><code>{{ row.regex_notation }}</code></td>
-                                <td class="align-top p-3 border-r border-slate-800 text-slate-200">{{ row.language_notation }}</td>
-                                <td class="align-top p-3 font-mono text-violet-200 break-words">{{ row.set_notation }}</td>
+                                <td class="align-top p-3 border-r border-slate-800 font-mono text-sky-300 break-all leading-relaxed"><code>{{ row.regex_notation }}</code></td>
+                                <td class="align-top p-3 border-r border-slate-800 font-mono text-violet-200 break-words leading-relaxed">{{ row.set_notation }}</td>
+                                <td class="align-top p-3 font-mono text-emerald-200 break-words leading-relaxed">{{ row.language_notation }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    <strong class="text-amber-300">Separación léxico vs. semántico:</strong>
+                    Cada lenguaje <code>L(TOKEN)</code> corresponde exactamente a su expresión regular y a su AFD/AFND (fase léxica). Las validaciones semánticas —calendario gregoriano y años bisiestos en <code>TIMESTAMP</code>, rango <code>0..255</code> y ausencia de ceros iniciales en octetos de <code>IP</code>, catálogo normativo SBS N.° 504-2021 en <code>EVENT_TYPE</code>, rango entero en <code>NUMBER</code> y claves/patrones en <code>STRING</code>— se ejecutan en la fase semántica posterior.
+                </p>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    <strong class="text-sky-300">Token aislado vs. tokenizador de flujo:</strong>
+                    Las expresiones <code>L(TOKEN)</code> y los autómatas describen el lenguaje de cada token aislado sobre su alfabeto ASCII (<code>Σ_ASCII(33..126)</code> y <code>Σ_STRING(32..126)</code>); el tokenizador <code>TOK_REGEX</code> añade además delimitadores contextuales (<code>\b</code>, espacios y fin de línea) y reglas de error previas para segmentar el registro completo.
+                </p>
             </section>
 
             <!-- DIAGNÓSTICOS Y RESULTADOS POR CADA LOG ANALIZADO -->
@@ -484,18 +492,25 @@
 
                 <!-- SOC-INTEGRACION-JFLAP-COMPLETO-20261113 -->
                 <div class="rounded-lg border border-emerald-600/70 bg-emerald-950/20 p-4 space-y-2 text-sm">
-                    <p class="font-bold text-emerald-300">Descargas académicas completas — AFD con estado trampa qT</p>
-                    <p class="text-slate-200">Los 10 AFD se descargan con qT y transiciones completas; los 10 AFND conservan la construcción de Thompson. Para ejecutar estos archivos recomendamos el JFLAP 7.1 modificado de diagnóstico (no oficial). Java 8 se instala localmente, no en Railway.</p>
+                    <p class="font-bold text-emerald-300">Descarga principal — 10 AFD completos con estado trampa qT + 10 AFND de Thompson</p>
+                    <p class="text-slate-200">Los 10 AFD completos conservan exactamente su estado trampa <code>qT</code>, quíntupla y función de transición total (<code>|Q| × 94</code> sobre <code>Σ_ASCII 33..126</code> y <code>5 × 95 = 475</code> en <code>AFD_STRING</code> sobre <code>Σ_STRING 32..126</code>). Los 10 AFND conservan la construcción de Thompson (con <code>ε ∉ Σ</code>, definida en el dominio de <code>δ'</code>). En la serialización XML, únicamente el carácter literal <code>[</code> (ASCII 91) se codifica como <code>[[-[]</code> para JFLAP 7.1 (2018).</p>
                     <div class="flex flex-wrap gap-3">
-                        <a href="{{ url_for('static', filename='jff_completos/SOC_JFF_COMPLETOS.zip') }}" download="SOC_JFF_COMPLETOS.zip" class="px-3 py-2 rounded bg-amber-400 text-slate-950 font-bold">⬇ Descargar 20 autómatas completos (.zip)</a>
-                        <a href="{{ url_for('static', filename='jflap/JFLAP7.1_CORREGIDO_DIAGNOSTICO.jar') }}" download="JFLAP7.1_CORREGIDO_DIAGNOSTICO.jar" class="px-3 py-2 rounded bg-sky-600 text-white font-bold">⬇ Descargar JFLAP corregido (.jar)</a>
-                        <a href="{{ url_for('static', filename='jflap/LICENSE_JFLAP_2018.txt') }}" download="LICENSE_JFLAP_2018.txt" class="px-3 py-2 rounded border border-slate-500 text-slate-200">Licencia de JFLAP</a>
+                        <a href="{{ url_for('static', filename='jff_completos/SOC_JFF_COMPLETOS.zip') }}" download="SOC_JFF_COMPLETOS.zip" class="px-3 py-2 rounded bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition">⬇ Descargar 20 autómatas completos con qT (.zip)</a>
+                        <a href="{{ url_for('static', filename='jflap/JFLAP7.1_CORREGIDO_DIAGNOSTICO.jar') }}" download="JFLAP7.1_CORREGIDO_DIAGNOSTICO.jar" class="px-3 py-2 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold transition">⬇ Descargar JFLAP diagnóstico (.jar)</a>
+                        <a href="{{ url_for('static', filename='jflap/LICENSE_JFLAP.txt') }}" download="LICENSE_JFLAP.txt" class="px-3 py-2 rounded border border-slate-500 text-slate-200">Licencia de JFLAP</a>
                         <a href="{{ url_for('static', filename='jflap/MODIFICACIONES_Y_CONTACTO.txt') }}" download="MODIFICACIONES_Y_CONTACTO.txt" class="px-3 py-2 rounded border border-slate-500 text-slate-200">Cambios y contacto</a>
-                        <!-- SOC-FUENTE-VERIFICADA-20261113 -->
-                        <a href="{{ url_for('static', filename='jflap/FSAStepWithClosureSimulator.java') }}" download="FSAStepWithClosureSimulator.java" class="px-3 py-2 rounded border border-slate-500 text-slate-200">Código fuente del parche (.java)</a>
-                        <a href="{{ url_for('static', filename='jflap/NOTA_FUENTE_Y_LICENCIA.txt') }}" download="NOTA_FUENTE_Y_LICENCIA.txt" class="px-3 py-2 rounded border border-slate-500 text-slate-200">Detalles de licencia y trazabilidad</a>
                     </div>
-                    <p class="text-amber-300 text-xs">Compatibilidad: los AFD completos con muchas transiciones no muestran resultados en algunas ejecuciones de JFLAP 7.1 estándar. Utilizar la versión corregida incluida. No es una versión oficial.</p>
+                    <p class="text-amber-300 text-xs">Compatibilidad JFLAP 7.1 estándar: <code>AFD_STRING</code> (475 trans.) validado manualmente; <code>AFND_STRING.jff</code> (115 trans.) se exporta como <strong>AFND-ε basado en Thompson con adaptación de compatibilidad</strong> (no Thompson estricto: conserva las 112 transiciones Thompson del motor y añade 3 aristas ε-equivalentes <code>q4 --[[-[]--&gt; {q4, q5, q3}</code> en ε-clausura(q7) para JFLAP 7.1).</p>
+                </div>
+                <!-- ALTERNATIVA SECUNDARIA: AUTÓMATAS LIGEROS SIN qT -->
+                <div class="rounded-lg border border-slate-700 bg-slate-950/60 p-3.5 space-y-2 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <p class="font-bold text-slate-200">Alternativa secundaria (opcional): 20 autómatas ligeros sin estado trampa qT</p>
+                            <p class="text-slate-400">Omiten <code>qT</code> usando rechazo implícito (equivalente en lenguaje al AFD completo; <code>STRING</code> usa <code>[[-[]</code> y <code>&lt;read&gt; &lt;/read&gt;</code>) e incluyen entradas <code>Multiple Run</code>.</p>
+                        </div>
+                        <a href="/descargar/jff-ligero/paquete-zip" download="SOC_JFF_LIGEROS_JFLAP71.zip" class="px-3 py-1.5 rounded border border-emerald-500/70 text-emerald-300 hover:bg-emerald-950 font-semibold transition whitespace-nowrap">⬇ Alternativa ligera (.zip)</a>
+                    </div>
                 </div>
                 <!-- AVISO DE COMPATIBILIDAD JFLAP -->
                 <div class="rounded-lg border border-sky-500/70 bg-sky-950/40 p-4 space-y-2 text-sm">
@@ -789,11 +804,14 @@
                         <!-- VENTANA JFLAP AFND -->
                         <div class="rounded-lg overflow-hidden border border-slate-600 shadow-lg" id="master-afnd-box-{{ tok_type }}">
                             <div class="bg-slate-200 text-slate-900 px-3 py-1.5 flex justify-between items-center text-xs font-bold border-b border-slate-400">
-                                <span>☕ JFLAP 7.1 — AFND (Construcción de Thompson) para {{ tok_type }}</span>
+                                <span>{% if tok_type == 'STRING' %}☕ JFLAP 7.1 — AFND-ε basado en Thompson (adaptado JFLAP 7.1) para {{ tok_type }}{% else %}☕ JFLAP 7.1 — AFND (Construcción de Thompson) para {{ tok_type }}{% endif %}</span>
                                 <span class="font-mono text-[11px] bg-sky-200 px-2 py-0.5 rounded border border-sky-500">{{ cat.quintupla_afnd.delta }}</span>
                             </div>
                             <div class="bg-slate-100 text-slate-700 px-3 py-1 text-[11px] border-b border-slate-300 font-mono">
                                 Q' = {{ cat.quintupla_afnd.Q }} | {{ cat.quintupla_afnd.Sigma }} | q_ini = {{ cat.quintupla_afnd.q_ini }} | F' = {{ cat.quintupla_afnd.F }}
+                                {% if cat.quintupla_afnd.export_compat_note %}
+                                <div class="mt-0.5 text-[10px] text-indigo-800">{{ cat.quintupla_afnd.export_compat_note }}</div>
+                                {% endif %}
                             </div>
                             <div id="master-afnd-svg-{{ tok_type }}">
                                 {{ cat.jflap_afnd_svg | safe }}
@@ -935,6 +953,70 @@
                 </div>
             </section>
 
+            <!-- GRAMÁTICA FORMAL G = (V, T, P, S) Y PRODUCCIONES REALES P1..P8 (FASE 2) -->
+            {% if formal_grammar %}
+            <section id="sec-gramatica-formal-g" class="bg-slate-900 border border-indigo-700/70 rounded-xl p-6 space-y-5 shadow-lg">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                            Especificación Formal del Lenguaje SOC (Fuente de Verdad: <code>laboratorio_sintactico/gramatica.py</code>)
+                        </span>
+                        <h3 class="text-lg font-bold text-white mt-0.5">
+                            Gramática Formal {{ formal_grammar.notacion }} — Producciones Reales P1–P8 del Parser
+                        </h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-indigo-950 border border-indigo-500 text-indigo-200 font-mono text-xs font-bold">
+                        {{ formal_grammar.jerarquia_chomsky.tipo }}
+                    </span>
+                </div>
+
+                <!-- CUÁDRUPLA FORMAL V, T, S, P -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3.5 space-y-1.5">
+                        <p><strong class="text-amber-300">Variables / No terminales (|V| = {{ formal_grammar.total_variables }}):</strong></p>
+                        <p class="text-slate-200">{{ formal_grammar.variables_set_notation }}</p>
+                        <p class="pt-1"><strong class="text-emerald-300">Símbolo Inicial (S ∈ V):</strong> <span class="text-white font-bold">{{ formal_grammar.simbolo_inicial }}</span></p>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3.5 space-y-1.5">
+                        <p><strong class="text-sky-300">Terminales (|T| = {{ formal_grammar.total_terminales }}, V ∩ T = ∅):</strong></p>
+                        <p class="text-slate-200 break-words">{{ formal_grammar.terminales_set_notation }}</p>
+                        <p class="pt-1"><strong class="text-purple-300">Producciones (|P| = {{ formal_grammar.total_producciones }}):</strong> <span class="text-slate-300">{{ formal_grammar.jerarquia_chomsky.forma_reglas }}</span></p>
+                    </div>
+                </div>
+
+                <!-- CLASIFICACIÓN CHOMSKY Y ALCANCE -->
+                <div class="bg-indigo-950/35 border border-indigo-800/70 rounded-lg p-3.5 text-xs text-slate-200 space-y-1">
+                    <p><strong class="text-indigo-300">Clasificación en la Jerarquía de Chomsky:</strong> {{ formal_grammar.jerarquia_chomsky.tipo }} — Reconocedor: <span class="font-mono text-sky-300">{{ formal_grammar.jerarquia_chomsky.reconocedor }}</span>.</p>
+                    <p class="text-slate-300">{{ formal_grammar.jerarquia_chomsky.justificacion_no_regular }}</p>
+                    <p class="text-amber-200/90"><strong>Alcance del lenguaje:</strong> {{ formal_grammar.limitaciones }}</p>
+                </div>
+
+                <!-- TABLA DE PRODUCCIONES P1..P8 Y CORRESPONDENCIA CON EL PARSER REAL -->
+                <div class="w-full max-w-full overflow-x-auto rounded-lg border border-slate-800">
+                    <table class="w-full min-w-[780px] text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-800 text-slate-200">
+                                <th class="p-2.5 border border-slate-700 text-center w-14">ID</th>
+                                <th class="p-2.5 border border-slate-700">Producción Formal (A → α)</th>
+                                <th class="p-2.5 border border-slate-700">Función Real del Parser (<code>analyzer_service.py</code>)</th>
+                                <th class="p-2.5 border border-slate-700">Rol Sintáctico</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            {% for prod in formal_grammar.producciones %}
+                            <tr class="bg-slate-950/70 hover:bg-slate-900">
+                                <td class="p-2.5 border border-slate-800 font-mono font-bold text-amber-300 text-center">{{ prod.id }}</td>
+                                <td class="p-2.5 border border-slate-800 font-mono text-emerald-300 font-semibold whitespace-nowrap">{{ prod.rule_text }}</td>
+                                <td class="p-2.5 border border-slate-800 font-mono text-sky-300">{{ prod.parser_function }}</td>
+                                <td class="p-2.5 border border-slate-800 text-slate-300">{{ prod.role }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            {% endif %}
+
             {% for res in results %}
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-6">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-3">
@@ -953,6 +1035,88 @@
                         {% endfor %}
                     </ul>
                 </div>
+
+                <!-- DERIVACIÓN FORMAL POR LA IZQUIERDA (FASE 2) -->
+                {% set deriv = res.leftmost_derivation %}
+                {% if deriv %}
+                <div class="bg-slate-950 border {% if deriv.available and deriv.semantically_valid and deriv.security_valid %}border-emerald-700/70{% elif deriv.available %}border-amber-600/80{% else %}border-rose-800/80{% endif %} rounded-lg p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                        <h4 class="text-sm font-bold text-indigo-300 uppercase">
+                            Derivación Formal por la Izquierda (S ⇒*<sub>izq</sub> w) — Línea #{{ res.line_number }}
+                        </h4>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded font-bold {% if deriv.available and deriv.semantically_valid and deriv.security_valid %}bg-emerald-950 border border-emerald-500 text-emerald-300{% elif deriv.available %}bg-amber-950 border border-amber-500 text-amber-300{% else %}bg-rose-950 border border-rose-500 text-rose-200{% endif %}">
+                            {{ deriv.badge_text }}
+                        </span>
+                    </div>
+
+                    {% if deriv.available %}
+                    {% if deriv.semantic_note %}
+                    <div class="bg-amber-950/50 border border-amber-600/70 rounded-lg p-3 text-xs font-mono text-amber-200">
+                        ⚠️ {{ deriv.semantic_note }}
+                    </div>
+                    {% endif %}
+
+                    <div class="w-full max-w-full overflow-x-auto rounded-lg border border-slate-800">
+                        <table class="w-full min-w-[820px] text-left border-collapse text-xs font-mono">
+                            <thead>
+                                <tr class="bg-slate-800 text-slate-200">
+                                    <th class="p-2 border border-slate-700 text-center w-14">Paso</th>
+                                    <th class="p-2 border border-slate-700 text-center w-14">Prod.</th>
+                                    <th class="p-2 border border-slate-700">Regla Aplicada (No terminal más a la izquierda)</th>
+                                    <th class="p-2 border border-slate-700">Función Real del Parser</th>
+                                    <th class="p-2 border border-slate-700">Forma Sentencial Resultante (⇒<sub>izq</sub>)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800">
+                                <tr class="bg-slate-900/70">
+                                    <td class="p-2 border border-slate-800 text-center text-slate-400">0</td>
+                                    <td class="p-2 border border-slate-800 text-center text-slate-400">—</td>
+                                    <td class="p-2 border border-slate-800 text-slate-300">Símbolo inicial de G = (V, T, P, S)</td>
+                                    <td class="p-2 border border-slate-800 text-slate-400">Inicio</td>
+                                    <td class="p-2 border border-slate-800 text-amber-300 font-bold">{{ deriv.initial_form }}</td>
+                                </tr>
+                                {% for st in deriv.steps %}
+                                <tr class="bg-slate-950 hover:bg-slate-900">
+                                    <td class="p-2 border border-slate-800 text-center text-slate-400">{{ st.step }}</td>
+                                    <td class="p-2 border border-slate-800 text-center font-bold text-amber-300">{{ st.production_id }}</td>
+                                    <td class="p-2 border border-slate-800 text-emerald-300 whitespace-nowrap">{{ st.rule_text }}</td>
+                                    <td class="p-2 border border-slate-800 text-sky-300">{{ st.parser_function }}</td>
+                                    <td class="p-2 border border-slate-800 text-slate-200 break-words">
+                                        {% if st.prefix %}<span class="text-slate-400">{{ st.prefix }} </span>{% endif %}<span class="px-1 py-0.5 rounded bg-indigo-950 border border-indigo-600/70 text-amber-200 font-bold">{{ st.inserted_symbols }}</span>{% if st.suffix %}<span class="text-slate-300"> {{ st.suffix }}</span>{% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5 text-xs font-mono space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-slate-300">
+                                <strong class="text-emerald-300">Secuencia final de terminales ({{ deriv.final_terminal_sequence | length }} tokens):</strong>
+                                {{ deriv.final_terminal_str }}
+                            </span>
+                            {% if deriv.terminal_yield_matches_tokens %}
+                            <span class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500 text-emerald-300 font-bold">
+                                ✔ Coincidencia exacta 1:1 con los tokens del log ({{ deriv.total_steps }} pasos)
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div class="text-slate-300 break-all">
+                            <strong class="text-sky-300">Correspondencia con lexemas del log analizado:</strong>
+                            {% for pair in deriv.lexeme_pairs %}
+                            <span class="inline-block mr-1.5 mb-1 px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700"><span class="text-slate-400">{{ pair.terminal }}=</span><span class="text-amber-300">{{ pair.lexeme }}</span></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="bg-rose-950/40 border border-rose-800/80 rounded-lg p-3.5 text-xs font-mono text-rose-200 space-y-1.5">
+                        <p><strong>Motivo formal ({% if deriv.phase_failed == 'lexical' %}Error Léxico{% else %}Error Sintáctico{% endif %}):</strong> {{ deriv.reason }}</p>
+                        <p class="text-rose-300"><strong>Diagnóstico real del analizador:</strong> {{ deriv.error_detail }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
 
                 {% if res.valid_syntactic %}
                 <div class="space-y-6">

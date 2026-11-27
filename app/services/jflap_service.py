@@ -138,9 +138,12 @@ def export_lightweight_dfa_jff_xml(tok_type):
 def export_jff_xml_string(states, transitions, tok_type="TOKEN", is_afnd=False, include_trap=False):
     """
     Genera el XML .jff desde el modelo formal unificado.
-    Por defecto (include_trap=False) exporta el AFD ligero para JFLAP 7.1 (sin qT).
+    Nota formal: ε no pertenece al alfabeto de entrada Σ; en AFND-ε reside en el dominio de δ'.
     """
-    sigma_desc = "Σ_ASCII ∪ {ε}" if is_afnd else "Σ_ASCII (códigos 33..126)"
+    if tok_type == "STRING":
+        sigma_desc = "Σ_STRING = Σ_ASCII ∪ {' '} (códigos 32..126, 95 símbolos)"
+    else:
+        sigma_desc = "Σ_ASCII (códigos 33..126, 94 símbolos)"
     model = FormalAutomatonModel(tok_type, is_afnd, states, transitions, sigma_desc)
     return model.to_jff_xml(include_trap=include_trap)
 
@@ -163,13 +166,34 @@ def render_transition_table_html(states, transitions, is_afnd=False, tok_type="T
         if lbl not in symbols:
             symbols.append(lbl)
 
-    # El botón de descarga entrega el AFD ligero (include_trap=False) para compatibilidad con JFLAP 7.1,
-    # mientras que la tabla formal HTML muestra el AFD completo interno con su estado trampa qT.
+    # Descarga PRINCIPAL: AFD completo con qT (o AFND Thompson) en /static/jff_completos/
+    # con codificación compatible [[-[] únicamente para el carácter literal '[' (ASCII 91).
+    # Descarga SECUNDARIA (alternativa opcional): AFD ligero sin qT en /descargar/jff-ligero/.
     jff_uri = f"/static/jff_completos/{'AFND' if is_afnd else 'AFD'}_{tok_type}.jff"
-    tipo_str = "AFND (Construcción de Thompson)" if is_afnd else "AFD Completo Interno (Subconjuntos con qT)"
+    light_uri = f"/descargar/jff-ligero/{'AFND' if is_afnd else 'AFD'}/{tok_type}"
+    is_string_afnd_compat = (tok_type == "STRING" and is_afnd)
+    tipo_str = (
+        "AFND-ε basado en Thompson (adaptado para JFLAP 7.1, no Thompson estricto)"
+        if is_string_afnd_compat
+        else ("AFND (Construcción de Thompson)" if is_afnd else "AFD Completo Interno (Subconjuntos con qT)")
+    )
     short_type = "AFND" if is_afnd else "AFD"
     filename = f"{short_type}_{tok_type}.jff"
-    btn_label = f"⬇ Descargar {filename} (JFLAP 7.1)" if is_afnd else f"⬇ Descargar {filename} (AFD COMPLETO con qT — usar JFLAP corregido)"
+    light_filename = f"{short_type}_{tok_type}{'_ligero' if not is_afnd else ''}.jff"
+    btn_label = (
+        f"⬇ Descargar {filename} (AFND-ε adaptado JFLAP 7.1 — 115 trans.)"
+        if is_string_afnd_compat
+        else (
+            f"⬇ Descargar {filename} (AFND Thompson — JFLAP 7.1)"
+            if is_afnd
+            else f"⬇ Descargar {filename} (AFD completo con qT — [[-[] para JFLAP 7.1)"
+        )
+    )
+    light_btn_label = (
+        f"⬇ {light_filename} (Alternativa layout limpio)"
+        if is_afnd
+        else f"⬇ {light_filename} (Alternativa ligera sin qT)"
+    )
     conjunto_str = "Q'" if is_afnd else "Q"
     titulo_tabla = f"Tabla de Transición Formal {'δ\'' if is_afnd else 'δ'} — {tipo_str}"
 
@@ -183,6 +207,10 @@ def render_transition_table_html(states, transitions, is_afnd=False, tok_type="T
         '         class="px-2.5 py-1 rounded bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] shadow transition">',
         f'        {escape_svg_text(btn_label)}',
         '      </a>',
+        f'      <a href="{light_uri}" download="{light_filename}" '
+        '         class="px-2 py-1 rounded border border-slate-500 hover:bg-slate-700 text-slate-200 font-semibold text-[11px] transition">',
+        f'        {escape_svg_text(light_btn_label)}',
+        '      </a>',
         '    </div>',
         '  </div>'
     ]
@@ -193,6 +221,26 @@ def render_transition_table_html(states, transitions, is_afnd=False, tok_type="T
             f'    <span class="font-bold text-amber-900">Especificación Formal: </span>{escape_svg_text(alphabet_legend)}'
             f'  </div>'
         )
+    if tok_type == "STRING" and not is_afnd:
+        html_out.append(
+            '  <div class="bg-sky-50 px-3 py-1.5 border-b border-sky-200 text-[11px] font-mono text-slate-800">'
+            '    <span class="font-bold text-sky-900">Totalización Formal Σ_STRING (95 símbolos, ASCII 32..126): </span>'
+            '    δ(q1, \' \') = q1 (en Σ_base) y δ(q, \' \') = qT para q ∈ {q0, q2, q3, qT} '
+            '    (incluido en las columnas de complemento hacia qT) ⇒ 5 × 95 = 475 transiciones exactas en AFD_STRING.jff.'
+            '  </div>'
+        )
+    if is_string_afnd_compat:
+        html_out.append(
+            '  <div class="bg-indigo-50 px-3 py-1.5 border-b border-indigo-200 text-[11px] font-mono text-slate-800">'
+            '    <span class="font-bold text-indigo-900">Adaptación JFLAP 7.1 (AFND-ε basado en Thompson, no Thompson estricto): </span>'
+            '    El motor conserva las 112 transiciones Thompson estrictas. El archivo exportado AFND_STRING.jff (115 transiciones) '
+            '    codifica \'[\' como [[-[] e incorpora exactamente 3 transiciones ε-equivalentes en ε-clausura(q7): '
+            '    δ\'(q4, \'[\') = {q7, q4, q5, q3} (columna explícita abajo), compensando la omisión de ClosureTaker.getClosure en JFLAP 7.1 estándar.'
+            '  </div>'
+        )
+
+    compat_bracket_col = "'[' (JFF: [[-[] )"
+    table_symbols = list(symbols) + ([compat_bracket_col] if is_string_afnd_compat else [])
 
     html_out.extend([
         '  <div class="overflow-x-auto max-h-64">',
@@ -202,7 +250,7 @@ def render_transition_table_html(states, transitions, is_afnd=False, tok_type="T
         f'          <th class="py-1.5 px-2.5 font-bold border-r border-slate-300">Estado ({conjunto_str})</th>'
     ])
 
-    for sym in symbols:
+    for sym in table_symbols:
         html_out.append(
             f'          <th class="py-1.5 px-2.5 font-mono font-bold text-center border-r border-slate-200">'
             f'{escape_svg_text(sym)}</th>'
@@ -230,18 +278,26 @@ def render_transition_table_html(states, transitions, is_afnd=False, tok_type="T
             f'{escape_svg_text(prefix + sid)}{note}</td>'
         )
 
-        for sym in symbols:
-            targets = [t['to'] for t in valid_transitions if t['from'] == sid and t['label'] == sym]
-            if targets:
-                cell_val = "{" + ", ".join(targets) + "}" if is_afnd else targets[0]
-                cell_style = "text-rose-700 font-bold" if "qT" in targets else "text-blue-700 font-bold"
-            else:
-                if is_afnd:
+        for sym in table_symbols:
+            if is_string_afnd_compat and sym == compat_bracket_col:
+                if sid == "q4":
+                    cell_val = "{q7, q4, q5, q3}"
+                    cell_style = "text-indigo-700 font-bold"
+                else:
                     cell_val = "∅"
                     cell_style = "text-slate-400"
+            else:
+                targets = [t['to'] for t in valid_transitions if t['from'] == sid and t['label'] == sym]
+                if targets:
+                    cell_val = "{" + ", ".join(targets) + "}" if is_afnd else targets[0]
+                    cell_style = "text-rose-700 font-bold" if "qT" in targets else "text-blue-700 font-bold"
                 else:
-                    cell_val = "qT" if has_trap else "∅"
-                    cell_style = "text-rose-600 font-semibold" if has_trap else "text-slate-400"
+                    if is_afnd:
+                        cell_val = "∅"
+                        cell_style = "text-slate-400"
+                    else:
+                        cell_val = "qT" if has_trap else "∅"
+                        cell_style = "text-rose-600 font-semibold" if has_trap else "text-slate-400"
 
             html_out.append(
                 f'          <td class="py-1.5 px-2.5 font-mono text-center border-r border-slate-200 {cell_style}">'
@@ -446,6 +502,16 @@ def get_formal_automaton_pair(tok_type):
         height=h_afnd,
         node_radius=rad
     )
+    if tok_type == "STRING":
+        afd_model.quintuple["delta"] = "δ : Q × Σ_STRING → Q"
+        afnd_model.quintuple["delta"] = (
+            "δ' : Q' × (Σ_STRING ∪ {ε}) → P(Q') "
+            "[JFF JFLAP 7.1: 115 trans.; δ'(q4, '[') = {q7, q4, q5, q3}]"
+        )
+        afnd_model.quintuple["export_compat_note"] = (
+            "AFND-ε basado en Thompson (motor: 112 trans. Thompson estrictas; JFF exportado: 115 trans. "
+            "añadiendo 3 aristas ε-equivalentes q4 --'[[-[]'--> {q4, q5, q3} en ε-clausura(q7) para JFLAP 7.1)."
+        )
     meta = {
         'legend': legend,
         'subset_info': subset_info,
@@ -468,14 +534,35 @@ def get_token_automata_spec(tok_type):
     states_afnd, h_afnd = assign_topological_coordinates(states_afnd, trans_afnd, is_afnd=True)
     states_afd, h_afd = assign_topological_coordinates(states_afd, trans_afd, is_afnd=False)
 
-    has_eps = any(t['label'] in ('ε', 'λ', '') for t in trans_afnd)
-    sigma_afd = "Σ_ASCII (códigos 33..126)"
-    sigma_afnd = "Σ_ASCII ∪ {ε}" if has_eps else "Σ_ASCII (Caso Base Thompson)"
+    # Rigor formal: ε NO pertenece al alfabeto de entrada Σ; en los AFND-ε las
+    # transiciones ε pertenecen únicamente al dominio (Σ ∪ {ε}) de δ'.
+    if tok_type == "STRING":
+        sigma_afd = "Σ_STRING = Σ_ASCII ∪ {' '} (códigos 32..126, 95 símbolos)"
+        sigma_afnd = "Σ_STRING = Σ_ASCII ∪ {' '} (códigos 32..126, 95 símbolos)"
+        total_trans_afd = len(states_afd) * 95
+    else:
+        sigma_afd = "Σ_ASCII (códigos 33..126, 94 símbolos)"
+        sigma_afnd = "Σ_ASCII (códigos 33..126, 94 símbolos)"
+        total_trans_afd = len(states_afd) * 94
+
+    if tok_type == "STRING":
+        afnd_desc = (
+            f"AFND-ε basado en Thompson (adaptado JFLAP 7.1, no Thompson estricto): "
+            f"{len(states_afnd)} estados, {sum(1 for t in trans_afnd if t['label'] == 'ε')} transiciones ε (ε ∉ Σ; "
+            f"motor: 112 trans. Thompson estrictas; JFF exportado: 115 trans. con δ'(q4, '[') = {{q7, q4, q5, q3}})"
+        )
+    else:
+        afnd_desc = (
+            f"AFND Thompson: {len(states_afnd)} estados, "
+            f"{sum(1 for t in trans_afnd if t['label'] == 'ε')} transiciones ε (ε ∉ Σ)"
+        )
 
     legend = (
         f"ER Formal = {regex_expr} | "
-        f"AFND Thompson: {len(states_afnd)} estados, {sum(1 for t in trans_afnd if t['label'] == 'ε')} transiciones ε | "
-        f"AFD Interno Completo: {len(states_afd) - 1} estados activos + qT (JFF completo descargable: {len(states_afd)} estados con qT)."
+        f"{afnd_desc} | "
+        f"AFD Completo principal: {len(states_afd)} estados ({len(states_afd) - 1} activos + qT), "
+        f"{total_trans_afd} transiciones totales (codificación '[[-[]' para literal '[') | "
+        f"Alternativa ligera: {len(states_afd) - 1} estados sin qT."
     )
     subset_info = " ; ".join(subset_mapping[:8]) + (" ..." if len(subset_mapping) > 8 else "")
 

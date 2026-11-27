@@ -1,127 +1,203 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- AFD Completo con estado trampa qT para TIMESTAMP | ER=[0..9][0..9][0..9][0..9]-(0[1..9]|1[0..2])-(0[1..9]|[1..2][0..9]|3[0..1])T([0..1][0..9]|2[0..3]):[0..5][0..9]:[0..5][0..9] | |Q|=29, |Σ|=94 (Σ_ASCII (33..126, 94 símb.)), |δ|=2726 (función total) | literal '[' (ASCII 91) codificado como '[[-[]' para JFLAP 7.1 -->
 <structure>
   <type>fa</type>
   <automaton>
     <state id="0" name="q0">
-      <x>110.0</x>
-      <y>100.0</y>
+      <x>100.0</x>
+      <y>225.0</y>
       <initial/>
     </state>
     <state id="1" name="q1">
-      <x>255.0</x>
-      <y>100.0</y>
+      <x>230.0</x>
+      <y>225.0</y>
     </state>
     <state id="2" name="q2">
-      <x>400.0</x>
-      <y>100.0</y>
+      <x>360.0</x>
+      <y>225.0</y>
     </state>
     <state id="3" name="q3">
-      <x>545.0</x>
-      <y>100.0</y>
+      <x>490.0</x>
+      <y>225.0</y>
     </state>
     <state id="4" name="q4">
-      <x>690.0</x>
-      <y>100.0</y>
+      <x>620.0</x>
+      <y>225.0</y>
     </state>
     <state id="5" name="q5">
-      <x>835.0</x>
-      <y>100.0</y>
+      <x>750.0</x>
+      <y>225.0</y>
     </state>
     <state id="6" name="q6">
-      <x>110.0</x>
-      <y>220.0</y>
+      <x>880.0</x>
+      <y>167.5</y>
     </state>
     <state id="7" name="q7">
-      <x>255.0</x>
-      <y>220.0</y>
+      <x>880.0</x>
+      <y>282.5</y>
     </state>
     <state id="8" name="q8">
-      <x>400.0</x>
-      <y>220.0</y>
+      <x>1010.0</x>
+      <y>167.5</y>
     </state>
     <state id="9" name="q9">
-      <x>545.0</x>
-      <y>220.0</y>
+      <x>1010.0</x>
+      <y>282.5</y>
     </state>
     <state id="10" name="q10">
-      <x>690.0</x>
-      <y>220.0</y>
+      <x>1140.0</x>
+      <y>225.0</y>
     </state>
     <state id="11" name="q11">
-      <x>835.0</x>
-      <y>220.0</y>
+      <x>1270.0</x>
+      <y>110.0</y>
     </state>
     <state id="12" name="q12">
-      <x>110.0</x>
-      <y>340.0</y>
+      <x>1270.0</x>
+      <y>225.0</y>
     </state>
     <state id="13" name="q13">
-      <x>255.0</x>
+      <x>1270.0</x>
       <y>340.0</y>
     </state>
     <state id="14" name="q14">
-      <x>400.0</x>
-      <y>340.0</y>
+      <x>100.0</x>
+      <y>520.0</y>
     </state>
     <state id="15" name="q15">
-      <x>545.0</x>
-      <y>340.0</y>
+      <x>100.0</x>
+      <y>635.0</y>
     </state>
     <state id="16" name="q16">
-      <x>690.0</x>
-      <y>340.0</y>
+      <x>100.0</x>
+      <y>750.0</y>
     </state>
     <state id="17" name="q17">
-      <x>835.0</x>
-      <y>340.0</y>
+      <x>230.0</x>
+      <y>635.0</y>
     </state>
     <state id="18" name="q18">
-      <x>110.0</x>
-      <y>460.0</y>
+      <x>360.0</x>
+      <y>577.5</y>
     </state>
     <state id="19" name="q19">
-      <x>255.0</x>
-      <y>460.0</y>
+      <x>360.0</x>
+      <y>692.5</y>
     </state>
     <state id="20" name="q20">
-      <x>400.0</x>
-      <y>460.0</y>
+      <x>490.0</x>
+      <y>577.5</y>
     </state>
     <state id="21" name="q21">
-      <x>545.0</x>
-      <y>460.0</y>
+      <x>490.0</x>
+      <y>692.5</y>
     </state>
     <state id="22" name="q22">
-      <x>690.0</x>
-      <y>460.0</y>
+      <x>620.0</x>
+      <y>635.0</y>
     </state>
     <state id="23" name="q23">
-      <x>835.0</x>
-      <y>460.0</y>
+      <x>750.0</x>
+      <y>635.0</y>
     </state>
     <state id="24" name="q24">
-      <x>110.0</x>
-      <y>580.0</y>
+      <x>880.0</x>
+      <y>635.0</y>
     </state>
     <state id="25" name="q25">
-      <x>255.0</x>
-      <y>580.0</y>
+      <x>1010.0</x>
+      <y>635.0</y>
     </state>
     <state id="26" name="q26">
-      <x>400.0</x>
-      <y>580.0</y>
+      <x>1140.0</x>
+      <y>635.0</y>
     </state>
     <state id="27" name="q27">
-      <x>545.0</x>
-      <y>580.0</y>
+      <x>1270.0</x>
+      <y>635.0</y>
       <final/>
     </state>
     <state id="28" name="qT">
-      <x>470.0</x>
-      <y>750.0</y>
+      <x>685.0</x>
+      <y>925.0</y>
     </state>
     <transition>
       <from>0</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>0</from>
       <to>1</to>
       <read>0</read>
     </transition>
@@ -169,81 +245,6 @@
       <from>0</from>
       <to>1</to>
       <read>9</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>0</from>
-      <to>28</to>
-      <read>/</read>
     </transition>
     <transition>
       <from>0</from>
@@ -413,7 +414,7 @@
     <transition>
       <from>0</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>0</from>
@@ -592,6 +593,81 @@
     </transition>
     <transition>
       <from>1</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>1</from>
       <to>2</to>
       <read>0</read>
     </transition>
@@ -639,81 +715,6 @@
       <from>1</from>
       <to>2</to>
       <read>9</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>1</from>
-      <to>28</to>
-      <read>/</read>
     </transition>
     <transition>
       <from>1</from>
@@ -883,7 +884,7 @@
     <transition>
       <from>1</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>1</from>
@@ -1062,6 +1063,81 @@
     </transition>
     <transition>
       <from>2</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>2</from>
       <to>3</to>
       <read>0</read>
     </transition>
@@ -1109,81 +1185,6 @@
       <from>2</from>
       <to>3</to>
       <read>9</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>2</from>
-      <to>28</to>
-      <read>/</read>
     </transition>
     <transition>
       <from>2</from>
@@ -1353,7 +1354,7 @@
     <transition>
       <from>2</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>2</from>
@@ -1532,6 +1533,81 @@
     </transition>
     <transition>
       <from>3</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>3</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>3</from>
       <to>4</to>
       <read>0</read>
     </transition>
@@ -1579,81 +1655,6 @@
       <from>3</from>
       <to>4</to>
       <read>9</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>3</from>
-      <to>28</to>
-      <read>/</read>
     </transition>
     <transition>
       <from>3</from>
@@ -1823,7 +1824,7 @@
     <transition>
       <from>3</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>3</from>
@@ -1999,6 +2000,66 @@
       <from>3</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>28</to>
+      <read>,</read>
     </transition>
     <transition>
       <from>4</from>
@@ -2008,66 +2069,6 @@
     <transition>
       <from>4</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>4</from>
-      <to>28</to>
       <read>.</read>
     </transition>
     <transition>
@@ -2293,7 +2294,7 @@
     <transition>
       <from>4</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>4</from>
@@ -2469,6 +2470,81 @@
       <from>4</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>28</to>
+      <read>/</read>
     </transition>
     <transition>
       <from>5</from>
@@ -2483,81 +2559,6 @@
     <transition>
       <from>5</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>5</from>
-      <to>28</to>
       <read>2</read>
     </transition>
     <transition>
@@ -2763,7 +2764,7 @@
     <transition>
       <from>5</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>5</from>
@@ -2939,6 +2940,86 @@
       <from>5</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>28</to>
+      <read>0</read>
     </transition>
     <transition>
       <from>6</from>
@@ -2988,86 +3069,6 @@
     <transition>
       <from>6</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>6</from>
-      <to>28</to>
       <read>:</read>
     </transition>
     <transition>
@@ -3233,7 +3234,7 @@
     <transition>
       <from>6</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>6</from>
@@ -3412,28 +3413,13 @@
     </transition>
     <transition>
       <from>7</from>
-      <to>9</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>7</from>
-      <to>9</to>
-      <read>1</read>
-    </transition>
-    <transition>
-      <from>7</from>
-      <to>9</to>
-      <read>2</read>
-    </transition>
-    <transition>
-      <from>7</from>
       <to>28</to>
       <read>!</read>
     </transition>
     <transition>
       <from>7</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>7</from>
@@ -3458,7 +3444,7 @@
     <transition>
       <from>7</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>7</from>
@@ -3499,6 +3485,21 @@
       <from>7</from>
       <to>28</to>
       <read>/</read>
+    </transition>
+    <transition>
+      <from>7</from>
+      <to>9</to>
+      <read>0</read>
+    </transition>
+    <transition>
+      <from>7</from>
+      <to>9</to>
+      <read>1</read>
+    </transition>
+    <transition>
+      <from>7</from>
+      <to>9</to>
+      <read>2</read>
     </transition>
     <transition>
       <from>7</from>
@@ -3703,7 +3704,7 @@
     <transition>
       <from>7</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>7</from>
@@ -3879,6 +3880,66 @@
       <from>7</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>8</from>
+      <to>28</to>
+      <read>,</read>
     </transition>
     <transition>
       <from>8</from>
@@ -3888,66 +3949,6 @@
     <transition>
       <from>8</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>8</from>
-      <to>28</to>
       <read>.</read>
     </transition>
     <transition>
@@ -4173,7 +4174,7 @@
     <transition>
       <from>8</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>8</from>
@@ -4349,6 +4350,66 @@
       <from>8</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>9</from>
+      <to>28</to>
+      <read>,</read>
     </transition>
     <transition>
       <from>9</from>
@@ -4358,66 +4419,6 @@
     <transition>
       <from>9</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>9</from>
-      <to>28</to>
       <read>.</read>
     </transition>
     <transition>
@@ -4643,7 +4644,7 @@
     <transition>
       <from>9</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>9</from>
@@ -4819,6 +4820,81 @@
       <from>9</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>10</from>
+      <to>28</to>
+      <read>/</read>
     </transition>
     <transition>
       <from>10</from>
@@ -4843,81 +4919,6 @@
     <transition>
       <from>10</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>10</from>
-      <to>28</to>
       <read>4</read>
     </transition>
     <transition>
@@ -5113,7 +5114,7 @@
     <transition>
       <from>10</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>10</from>
@@ -5289,6 +5290,86 @@
       <from>10</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>11</from>
+      <to>28</to>
+      <read>0</read>
     </transition>
     <transition>
       <from>11</from>
@@ -5338,86 +5419,6 @@
     <transition>
       <from>11</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>11</from>
-      <to>28</to>
       <read>:</read>
     </transition>
     <transition>
@@ -5583,7 +5584,7 @@
     <transition>
       <from>11</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>11</from>
@@ -5759,6 +5760,81 @@
       <from>11</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>12</from>
+      <to>28</to>
+      <read>/</read>
     </transition>
     <transition>
       <from>12</from>
@@ -5813,81 +5889,6 @@
     <transition>
       <from>12</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>12</from>
-      <to>28</to>
       <read>:</read>
     </transition>
     <transition>
@@ -6053,7 +6054,7 @@
     <transition>
       <from>12</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>12</from>
@@ -6229,6 +6230,81 @@
       <from>12</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>13</from>
+      <to>28</to>
+      <read>/</read>
     </transition>
     <transition>
       <from>13</from>
@@ -6243,81 +6319,6 @@
     <transition>
       <from>13</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>13</from>
-      <to>28</to>
       <read>2</read>
     </transition>
     <transition>
@@ -6523,7 +6524,7 @@
     <transition>
       <from>13</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>13</from>
@@ -6702,18 +6703,13 @@
     </transition>
     <transition>
       <from>14</from>
-      <to>17</to>
-      <read>T</read>
-    </transition>
-    <transition>
-      <from>14</from>
       <to>28</to>
       <read>!</read>
     </transition>
     <transition>
       <from>14</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>14</from>
@@ -6738,7 +6734,7 @@
     <transition>
       <from>14</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>14</from>
@@ -6962,6 +6958,11 @@
     </transition>
     <transition>
       <from>14</from>
+      <to>17</to>
+      <read>T</read>
+    </transition>
+    <transition>
+      <from>14</from>
       <to>28</to>
       <read>U</read>
     </transition>
@@ -6993,7 +6994,7 @@
     <transition>
       <from>14</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>14</from>
@@ -7172,18 +7173,13 @@
     </transition>
     <transition>
       <from>15</from>
-      <to>17</to>
-      <read>T</read>
-    </transition>
-    <transition>
-      <from>15</from>
       <to>28</to>
       <read>!</read>
     </transition>
     <transition>
       <from>15</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>15</from>
@@ -7208,7 +7204,7 @@
     <transition>
       <from>15</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>15</from>
@@ -7432,6 +7428,11 @@
     </transition>
     <transition>
       <from>15</from>
+      <to>17</to>
+      <read>T</read>
+    </transition>
+    <transition>
+      <from>15</from>
       <to>28</to>
       <read>U</read>
     </transition>
@@ -7463,7 +7464,7 @@
     <transition>
       <from>15</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>15</from>
@@ -7642,18 +7643,13 @@
     </transition>
     <transition>
       <from>16</from>
-      <to>17</to>
-      <read>T</read>
-    </transition>
-    <transition>
-      <from>16</from>
       <to>28</to>
       <read>!</read>
     </transition>
     <transition>
       <from>16</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>16</from>
@@ -7678,7 +7674,7 @@
     <transition>
       <from>16</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>16</from>
@@ -7902,6 +7898,11 @@
     </transition>
     <transition>
       <from>16</from>
+      <to>17</to>
+      <read>T</read>
+    </transition>
+    <transition>
+      <from>16</from>
       <to>28</to>
       <read>U</read>
     </transition>
@@ -7933,7 +7934,7 @@
     <transition>
       <from>16</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>16</from>
@@ -8109,6 +8110,81 @@
       <from>16</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>17</from>
+      <to>28</to>
+      <read>/</read>
     </transition>
     <transition>
       <from>17</from>
@@ -8128,81 +8204,6 @@
     <transition>
       <from>17</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>17</from>
-      <to>28</to>
       <read>3</read>
     </transition>
     <transition>
@@ -8403,7 +8404,7 @@
     <transition>
       <from>17</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>17</from>
@@ -8579,6 +8580,81 @@
       <from>17</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>18</from>
+      <to>28</to>
+      <read>/</read>
     </transition>
     <transition>
       <from>18</from>
@@ -8633,81 +8709,6 @@
     <transition>
       <from>18</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>18</from>
-      <to>28</to>
       <read>:</read>
     </transition>
     <transition>
@@ -8873,7 +8874,7 @@
     <transition>
       <from>18</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>18</from>
@@ -9052,33 +9053,13 @@
     </transition>
     <transition>
       <from>19</from>
-      <to>21</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>19</from>
-      <to>21</to>
-      <read>1</read>
-    </transition>
-    <transition>
-      <from>19</from>
-      <to>21</to>
-      <read>2</read>
-    </transition>
-    <transition>
-      <from>19</from>
-      <to>21</to>
-      <read>3</read>
-    </transition>
-    <transition>
-      <from>19</from>
       <to>28</to>
       <read>!</read>
     </transition>
     <transition>
       <from>19</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>19</from>
@@ -9103,7 +9084,7 @@
     <transition>
       <from>19</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>19</from>
@@ -9144,6 +9125,26 @@
       <from>19</from>
       <to>28</to>
       <read>/</read>
+    </transition>
+    <transition>
+      <from>19</from>
+      <to>21</to>
+      <read>0</read>
+    </transition>
+    <transition>
+      <from>19</from>
+      <to>21</to>
+      <read>1</read>
+    </transition>
+    <transition>
+      <from>19</from>
+      <to>21</to>
+      <read>2</read>
+    </transition>
+    <transition>
+      <from>19</from>
+      <to>21</to>
+      <read>3</read>
     </transition>
     <transition>
       <from>19</from>
@@ -9343,7 +9344,7 @@
     <transition>
       <from>19</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>19</from>
@@ -9519,6 +9520,131 @@
       <from>19</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>0</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>1</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>2</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>3</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>4</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>5</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>6</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>7</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>8</read>
+    </transition>
+    <transition>
+      <from>20</from>
+      <to>28</to>
+      <read>9</read>
     </transition>
     <transition>
       <from>20</from>
@@ -9528,131 +9654,6 @@
     <transition>
       <from>20</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>1</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>2</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>3</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>4</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>5</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>6</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>7</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>8</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
-      <read>9</read>
-    </transition>
-    <transition>
-      <from>20</from>
-      <to>28</to>
       <read>;</read>
     </transition>
     <transition>
@@ -9813,7 +9814,7 @@
     <transition>
       <from>20</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>20</from>
@@ -9989,6 +9990,131 @@
       <from>20</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>0</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>1</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>2</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>3</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>4</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>5</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>6</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>7</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>8</read>
+    </transition>
+    <transition>
+      <from>21</from>
+      <to>28</to>
+      <read>9</read>
     </transition>
     <transition>
       <from>21</from>
@@ -9998,131 +10124,6 @@
     <transition>
       <from>21</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>1</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>2</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>3</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>4</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>5</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>6</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>7</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>8</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
-      <read>9</read>
-    </transition>
-    <transition>
-      <from>21</from>
-      <to>28</to>
       <read>;</read>
     </transition>
     <transition>
@@ -10283,7 +10284,7 @@
     <transition>
       <from>21</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>21</from>
@@ -10462,43 +10463,13 @@
     </transition>
     <transition>
       <from>22</from>
-      <to>23</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>22</from>
-      <to>23</to>
-      <read>1</read>
-    </transition>
-    <transition>
-      <from>22</from>
-      <to>23</to>
-      <read>2</read>
-    </transition>
-    <transition>
-      <from>22</from>
-      <to>23</to>
-      <read>3</read>
-    </transition>
-    <transition>
-      <from>22</from>
-      <to>23</to>
-      <read>4</read>
-    </transition>
-    <transition>
-      <from>22</from>
-      <to>23</to>
-      <read>5</read>
-    </transition>
-    <transition>
-      <from>22</from>
       <to>28</to>
       <read>!</read>
     </transition>
     <transition>
       <from>22</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>22</from>
@@ -10523,7 +10494,7 @@
     <transition>
       <from>22</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>22</from>
@@ -10564,6 +10535,36 @@
       <from>22</from>
       <to>28</to>
       <read>/</read>
+    </transition>
+    <transition>
+      <from>22</from>
+      <to>23</to>
+      <read>0</read>
+    </transition>
+    <transition>
+      <from>22</from>
+      <to>23</to>
+      <read>1</read>
+    </transition>
+    <transition>
+      <from>22</from>
+      <to>23</to>
+      <read>2</read>
+    </transition>
+    <transition>
+      <from>22</from>
+      <to>23</to>
+      <read>3</read>
+    </transition>
+    <transition>
+      <from>22</from>
+      <to>23</to>
+      <read>4</read>
+    </transition>
+    <transition>
+      <from>22</from>
+      <to>23</to>
+      <read>5</read>
     </transition>
     <transition>
       <from>22</from>
@@ -10753,7 +10754,7 @@
     <transition>
       <from>22</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>22</from>
@@ -10932,6 +10933,81 @@
     </transition>
     <transition>
       <from>23</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>23</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>23</from>
       <to>24</to>
       <read>0</read>
     </transition>
@@ -10979,81 +11055,6 @@
       <from>23</from>
       <to>24</to>
       <read>9</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>23</from>
-      <to>28</to>
-      <read>/</read>
     </transition>
     <transition>
       <from>23</from>
@@ -11223,7 +11224,7 @@
     <transition>
       <from>23</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>23</from>
@@ -11399,6 +11400,131 @@
       <from>23</from>
       <to>28</to>
       <read>~</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>0</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>1</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>2</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>3</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>4</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>5</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>6</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>7</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>8</read>
+    </transition>
+    <transition>
+      <from>24</from>
+      <to>28</to>
+      <read>9</read>
     </transition>
     <transition>
       <from>24</from>
@@ -11408,131 +11534,6 @@
     <transition>
       <from>24</from>
       <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>/</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>1</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>2</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>3</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>4</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>5</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>6</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>7</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>8</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
-      <read>9</read>
-    </transition>
-    <transition>
-      <from>24</from>
-      <to>28</to>
       <read>;</read>
     </transition>
     <transition>
@@ -11693,7 +11694,7 @@
     <transition>
       <from>24</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>24</from>
@@ -11872,43 +11873,13 @@
     </transition>
     <transition>
       <from>25</from>
-      <to>26</to>
-      <read>0</read>
-    </transition>
-    <transition>
-      <from>25</from>
-      <to>26</to>
-      <read>1</read>
-    </transition>
-    <transition>
-      <from>25</from>
-      <to>26</to>
-      <read>2</read>
-    </transition>
-    <transition>
-      <from>25</from>
-      <to>26</to>
-      <read>3</read>
-    </transition>
-    <transition>
-      <from>25</from>
-      <to>26</to>
-      <read>4</read>
-    </transition>
-    <transition>
-      <from>25</from>
-      <to>26</to>
-      <read>5</read>
-    </transition>
-    <transition>
-      <from>25</from>
       <to>28</to>
       <read>!</read>
     </transition>
     <transition>
       <from>25</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>25</from>
@@ -11933,7 +11904,7 @@
     <transition>
       <from>25</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>25</from>
@@ -11974,6 +11945,36 @@
       <from>25</from>
       <to>28</to>
       <read>/</read>
+    </transition>
+    <transition>
+      <from>25</from>
+      <to>26</to>
+      <read>0</read>
+    </transition>
+    <transition>
+      <from>25</from>
+      <to>26</to>
+      <read>1</read>
+    </transition>
+    <transition>
+      <from>25</from>
+      <to>26</to>
+      <read>2</read>
+    </transition>
+    <transition>
+      <from>25</from>
+      <to>26</to>
+      <read>3</read>
+    </transition>
+    <transition>
+      <from>25</from>
+      <to>26</to>
+      <read>4</read>
+    </transition>
+    <transition>
+      <from>25</from>
+      <to>26</to>
+      <read>5</read>
     </transition>
     <transition>
       <from>25</from>
@@ -12163,7 +12164,7 @@
     <transition>
       <from>25</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>25</from>
@@ -12342,6 +12343,81 @@
     </transition>
     <transition>
       <from>26</from>
+      <to>28</to>
+      <read>!</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>&quot;</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>#</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>$</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>%</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>&amp;</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>&apos;</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>(</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>)</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>*</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>+</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>,</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>-</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>.</read>
+    </transition>
+    <transition>
+      <from>26</from>
+      <to>28</to>
+      <read>/</read>
+    </transition>
+    <transition>
+      <from>26</from>
       <to>27</to>
       <read>0</read>
     </transition>
@@ -12389,81 +12465,6 @@
       <from>26</from>
       <to>27</to>
       <read>9</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>!</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>"</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>#</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>$</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>%</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>&amp;</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>'</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>(</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>)</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>*</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>+</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>,</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>-</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>.</read>
-    </transition>
-    <transition>
-      <from>26</from>
-      <to>28</to>
-      <read>/</read>
     </transition>
     <transition>
       <from>26</from>
@@ -12633,7 +12634,7 @@
     <transition>
       <from>26</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>26</from>
@@ -12818,7 +12819,7 @@
     <transition>
       <from>27</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>27</from>
@@ -12843,7 +12844,7 @@
     <transition>
       <from>27</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>27</from>
@@ -13103,7 +13104,7 @@
     <transition>
       <from>27</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>27</from>
@@ -13288,7 +13289,7 @@
     <transition>
       <from>28</from>
       <to>28</to>
-      <read>"</read>
+      <read>&quot;</read>
     </transition>
     <transition>
       <from>28</from>
@@ -13313,7 +13314,7 @@
     <transition>
       <from>28</from>
       <to>28</to>
-      <read>'</read>
+      <read>&apos;</read>
     </transition>
     <transition>
       <from>28</from>
@@ -13573,7 +13574,7 @@
     <transition>
       <from>28</from>
       <to>28</to>
-      <read>[</read>
+      <read>[[-[]</read>
     </transition>
     <transition>
       <from>28</from>
